@@ -7,7 +7,7 @@ import {
   buildMailtoUrl,
   listUnfilledConfigKeys,
 } from './siteHelpers';
-import { siteConfig } from '../siteConfig';
+import type { ServicePricingConfig, SiteConfig } from '../siteConfig';
 
 test('isFilled rejects FILL, lowercase fill, and blank strings', () => {
   assert.equal(isFilled('FILL'), false);
@@ -39,8 +39,38 @@ test('buildMailtoUrl omits recipient when FILL and includes address when filled'
   assert.equal(filled, 'mailto:desk@lemmascholar.in?subject=Quote&body=Body%20text');
 });
 
-test('listUnfilledConfigKeys detects all FILL placeholders in siteConfig', () => {
-  const keys = listUnfilledConfigKeys(siteConfig);
+test('listUnfilledConfigKeys detects all FILL placeholders and skips filled values', () => {
+  // A sample config, so filling in the real siteConfig does not break this test.
+  const service: ServicePricingConfig = { startingPrice: 'FILL', deliveryTime: 'FILL' };
+  const sample: SiteConfig = {
+    brand: 'LemmaScholar',
+    whatsapp: 'FILL',
+    email: 'FILL',
+    founderName: 'FILL',
+    founderCredentials: 'FILL',
+    city: 'FILL',
+    gstin: 'FILL',
+    services: {
+      editing: service,
+      similarity: service,
+      analysis: service,
+      journal: service,
+      formatting: service,
+      guidance: service,
+    },
+    policies: {
+      refundPeriodDays: 'FILL',
+      revisionRoundsIncluded: 'FILL',
+      revisionWindowDays: 'FILL',
+      fileRetentionDays: 'FILL',
+      quoteValidityDays: 'FILL',
+      cancellationNoticeHours: 'FILL',
+      responseTimeHours: 'FILL',
+      governingJurisdiction: 'FILL',
+    },
+  };
+
+  const keys = listUnfilledConfigKeys(sample);
   assert.ok(keys.includes('whatsapp'));
   assert.ok(keys.includes('email'));
   assert.ok(keys.includes('founderName'));
@@ -50,4 +80,8 @@ test('listUnfilledConfigKeys detects all FILL placeholders in siteConfig', () =>
   assert.ok(keys.includes('services.editing.startingPrice'));
   assert.ok(keys.includes('policies.refundPeriodDays'));
   assert.ok(keys.includes('policies.fileRetentionDays'));
+
+  const afterFilling = listUnfilledConfigKeys({ ...sample, whatsapp: '919876543210' });
+  assert.equal(afterFilling.includes('whatsapp'), false);
+  assert.ok(afterFilling.includes('email'));
 });

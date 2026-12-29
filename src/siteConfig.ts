@@ -52,8 +52,8 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   brand: 'LemmaScholar',
-  whatsapp: 'FILL',
-  email: 'FILL',
+  whatsapp: '919692070005',
+  email: 'lohannitin@gmail.com',
   founderName: 'FILL',
   founderCredentials: 'FILL',
   city: 'FILL',
