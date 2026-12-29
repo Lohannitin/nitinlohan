@@ -1,0 +1,6 @@
+{
+  "name": "LemmaScholar",
+  "description": "Research support for PhD scholars, master's students and early-career researchers in India. Editing, data analysis, similarity report correction, journal submission and viva guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
