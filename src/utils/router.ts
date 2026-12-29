@@ -29,6 +29,18 @@ export function normalizePathname(pathname: string): string {
   return pathname.replace(/\/+$/, '') || '/';
 }
 
+/** "/services" -> "/nitinlohan/services" when the site is served from "/nitinlohan/". */
+export function addBase(path: string, base: string): string {
+  return `${base.replace(/\/+$/, '')}${path}`;
+}
+
+/** "/nitinlohan/services" -> "/services" when the site is served from "/nitinlohan/". */
+export function stripBase(pathname: string, base: string): string {
+  const root = base.replace(/\/+$/, '');
+  if (!root || (pathname !== root && !pathname.startsWith(`${root}/`))) return pathname;
+  return pathname.slice(root.length) || '/';
+}
+
 export function parseServiceFromSearch(search: string): ServiceId | null {
   const params = new URLSearchParams(search);
   const candidate = params.get('service');

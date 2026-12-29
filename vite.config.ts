@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {PAGE_META} from './src/utils/router';
 
 export default defineConfig(() => {
   return {
@@ -24,6 +25,23 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+        },
+      },
+      // GitHub Pages only serves files that exist, so /pricing needs a pricing.html.
+      // Each is a copy of index.html; 404.html covers every other address.
+      {
+        name: 'copy-index-for-each-route',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          const distDir = path.resolve(__dirname, 'dist');
+          const indexHtml = path.resolve(distDir, 'index.html');
+          if (error || !fs.existsSync(indexHtml)) {
+            return;
+          }
+          const routes = Object.keys(PAGE_META).filter((route) => route !== '/');
+          for (const name of [...routes, '/404']) {
+            fs.copyFileSync(indexHtml, path.join(distDir, `${name}.html`));
           }
         },
       },

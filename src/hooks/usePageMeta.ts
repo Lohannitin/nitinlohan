@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { siteConfig } from '../siteConfig';
 import { isFilled, sanitizeWhatsAppDigits } from '../utils/siteHelpers';
-import type { PageMeta } from '../utils/router';
+import { addBase, type PageMeta } from '../utils/router';
 
 function upsertMeta(selector: string, attrs: Record<string, string>) {
   let el = document.head.querySelector(selector);
@@ -18,7 +18,9 @@ export function usePageMeta(meta: PageMeta) {
   useEffect(() => {
     document.title = meta.title;
 
-    const canonicalUrl = `${window.location.origin}${meta.path}`;
+    const siteUrl = (path: string) =>
+      `${window.location.origin}${addBase(path, import.meta.env.BASE_URL)}`;
+    const canonicalUrl = siteUrl(meta.path);
 
     upsertMeta('meta[name="description"]', {
       name: 'description',
@@ -59,7 +61,7 @@ export function usePageMeta(meta: PageMeta) {
         '@context': 'https://schema.org',
         '@type': 'ProfessionalService',
         name: siteConfig.brand,
-        url: window.location.origin,
+        url: siteUrl('/'),
         description:
           "Independent research support service for PhD scholars, master's students and early-career researchers in India. Editing, data analysis, similarity report correction, journal submission, formatting and viva guidance.",
         areaServed: {

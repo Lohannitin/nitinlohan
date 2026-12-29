@@ -1,6 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { ServiceId } from '../siteConfig';
-import { normalizePathname, parseServiceFromSearch } from '../utils/router';
+import { addBase, normalizePathname, parseServiceFromSearch, stripBase } from '../utils/router';
+
+/** "/" on a domain of its own, "/nitinlohan/" on GitHub Pages. Set by the build. */
+const BASE_URL = import.meta.env.BASE_URL;
+
+function readPathname(): string {
+  return normalizePathname(stripBase(window.location.pathname, BASE_URL));
+}
 
 interface NavigationContextValue {
   pathname: string;
@@ -15,7 +22,7 @@ const NavigationContext = createContext<NavigationContextValue | null>(null);
 
 export function NavigationProvider({ children }: { children: React.ReactNode }) {
   const [locationState, setLocationState] = useState(() => ({
-    pathname: normalizePathname(window.location.pathname),
+    pathname: readPathname(),
     search: window.location.search,
     hash: window.location.hash,
   }));
@@ -26,7 +33,7 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     const handlePopState = () => {
-      const nextPathname = normalizePathname(window.location.pathname);
+      const nextPathname = readPathname();
       const nextSearch = window.location.search;
       const nextHash = window.location.hash;
       setLocationState({ pathname: nextPathname, search: nextSearch, hash: nextHash });
@@ -70,7 +77,7 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
         }
       }
 
-      const fullTarget = `${nextPathname}${nextSearch}${nextHash}`;
+      const fullTarget = `${addBase(nextPathname, BASE_URL)}${nextSearch}${nextHash}`;
       const currentFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       if (fullTarget !== currentFull) {
         window.history.pushState({}, '', fullTarget);
@@ -148,7 +155,11 @@ export function AppLink({ href, selectService, onClick, children, ...rest }: App
   };
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a
+      href={href.startsWith('/') ? addBase(href, BASE_URL) : href}
+      onClick={handleClick}
+      {...rest}
+    >
       {children}
     </a>
   );
