@@ -13,6 +13,7 @@ import faqImage from '../assets/images/faq.svg';
 import heroImage from '../assets/images/hero.svg';
 import quoteImage from '../assets/images/quote.svg';
 import { DoDontPanels } from '../components/DoDontPanels';
+import { FounderBand } from '../components/Founder';
 import { HeroManuscript, type ManuscriptMode } from '../components/HeroManuscript';
 import { AppLink } from '../components/NavigationContext';
 import { BUTTON, WhatsAppIcon } from '../components/ui';
@@ -152,7 +153,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. How it works */}
+      {/* 4. Founder */}
+      <FounderBand />
+
+      {/* 5. How it works */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1160px] px-4 py-14 sm:px-6 sm:py-20">
           <h2 className={H2}>How it works</h2>
@@ -188,7 +192,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. What we do / What we don't do */}
+      {/* 6. What we do / What we don't do */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1160px] px-4 pb-14 sm:px-6 sm:pb-20">
           <DoDontPanels />
@@ -203,7 +207,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. FAQ: on wide screens he sits behind the marigold section below */}
+      {/* 7. FAQ: on wide screens he sits behind the marigold section below */}
       <section className="overflow-hidden bg-marigold-tint">
         <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-x-12 px-4 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           <h2 className={`${H2} lg:col-span-5`}>Frequently asked questions</h2>
@@ -253,7 +257,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Closing call to action */}
+      {/* 8. Closing call to action */}
       <section className="overflow-hidden bg-marigold">
         <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-x-10 px-4 sm:px-6 md:grid-cols-12 md:items-end">
           <div className="pt-12 pb-8 md:col-span-7 md:self-center md:pb-12">

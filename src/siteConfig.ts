@@ -19,9 +19,9 @@ export interface SiteConfig {
   whatsapp: string;
   /** Contact email address. Leave as FILL to hide direct email display. */
   email: string;
-  /** Founder full name. Leave as FILL to hide on About page. */
+  /** Founder full name. Set to FILL to hide the founder and photo on Home and About. */
   founderName: string;
-  /** One-line academic credentials of the founder. Leave as FILL to hide on About page. */
+  /** One-line academic credentials of the founder. Leave as FILL to hide. */
   founderCredentials: string;
   /** City in India. Leave as FILL to hide on site. */
   city: string;
@@ -54,8 +54,8 @@ export const siteConfig: SiteConfig = {
   brand: 'LemmaScholar',
   whatsapp: '919692070005',
   email: 'lohannitin@gmail.com',
-  founderName: 'FILL',
-  founderCredentials: 'FILL',
+  founderName: 'Dr. Nitin Lohan',
+  founderCredentials: 'Ph.D. in Applied Mathematics, Gautam Buddha University',
   city: 'FILL',
   gstin: 'FILL',
   services: {
