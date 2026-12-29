@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { siteConfig, type ServiceId } from '../siteConfig';
 import { SERVICES } from '../data/content';
+import { SERVICE_VISUALS, serviceTileClass } from '../data/serviceVisuals';
 import {
   SCHOLAR_STAGES,
   buildQuoteEmailSubject,
@@ -13,6 +14,13 @@ import {
   type ScholarStage,
 } from '../utils/quoteForm';
 import { buildMailtoUrl, buildWhatsAppUrl } from '../utils/siteHelpers';
+import { BUTTON, WhatsAppIcon } from './ui';
+
+function fieldClass(error?: string): string {
+  return `min-h-[50px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-[16px] text-ink ${
+    error ? 'border-edit-del' : 'border-[#7F95A2]'
+  }`;
+}
 
 interface QuoteFormProps {
   preselectedService?: ServiceId | null;
@@ -125,8 +133,8 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="quote-name" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-              Name <span className="text-[#C8243B]" aria-hidden="true">*</span>
+            <label htmlFor="quote-name" className="block text-[15px] font-semibold text-ink mb-1.5">
+              Name <span className="text-edit-del" aria-hidden="true">*</span>
             </label>
             <input
               id="quote-name"
@@ -138,20 +146,18 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               onChange={(e) => updateField('name', e.target.value)}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'quote-name-error' : undefined}
-              className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white ${
-                errors.name ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-              }`}
+              className={fieldClass(errors.name)}
             />
             {errors.name && (
-              <p id="quote-name-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+              <p id="quote-name-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
                 {errors.name}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="quote-whatsapp" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-              WhatsApp number <span className="text-[#C8243B]" aria-hidden="true">*</span>
+            <label htmlFor="quote-whatsapp" className="block text-[15px] font-semibold text-ink mb-1.5">
+              WhatsApp number <span className="text-edit-del" aria-hidden="true">*</span>
             </label>
             <input
               id="quote-whatsapp"
@@ -165,12 +171,10 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               onChange={(e) => updateField('whatsapp', e.target.value)}
               aria-invalid={Boolean(errors.whatsapp)}
               aria-describedby={errors.whatsapp ? 'quote-whatsapp-error' : undefined}
-              className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white ${
-                errors.whatsapp ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-              }`}
+              className={fieldClass(errors.whatsapp)}
             />
             {errors.whatsapp && (
-              <p id="quote-whatsapp-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+              <p id="quote-whatsapp-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
                 {errors.whatsapp}
               </p>
             )}
@@ -179,8 +183,8 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="quote-email" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-              Email <span className="text-[#C8243B]" aria-hidden="true">*</span>
+            <label htmlFor="quote-email" className="block text-[15px] font-semibold text-ink mb-1.5">
+              Email <span className="text-edit-del" aria-hidden="true">*</span>
             </label>
             <input
               id="quote-email"
@@ -192,20 +196,18 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               onChange={(e) => updateField('email', e.target.value)}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'quote-email-error' : undefined}
-              className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white ${
-                errors.email ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-              }`}
+              className={fieldClass(errors.email)}
             />
             {errors.email && (
-              <p id="quote-email-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+              <p id="quote-email-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
                 {errors.email}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="quote-stage" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-              Academic stage <span className="text-[#C8243B]" aria-hidden="true">*</span>
+            <label htmlFor="quote-stage" className="block text-[15px] font-semibold text-ink mb-1.5">
+              Academic stage <span className="text-edit-del" aria-hidden="true">*</span>
             </label>
             <select
               id="quote-stage"
@@ -215,9 +217,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               onChange={(e) => updateField('stage', e.target.value as ScholarStage | '')}
               aria-invalid={Boolean(errors.stage)}
               aria-describedby={errors.stage ? 'quote-stage-error' : undefined}
-              className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white ${
-                errors.stage ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-              }`}
+              className={fieldClass(errors.stage)}
             >
               <option value="">Select your stage</option>
               {SCHOLAR_STAGES.map((stage) => (
@@ -227,7 +227,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               ))}
             </select>
             {errors.stage && (
-              <p id="quote-stage-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+              <p id="quote-stage-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
                 {errors.stage}
               </p>
             )}
@@ -235,8 +235,8 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
         </div>
 
         <div>
-          <label htmlFor="quote-subject" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-            Subject or discipline <span className="text-[#C8243B]" aria-hidden="true">*</span>
+          <label htmlFor="quote-subject" className="block text-[15px] font-semibold text-ink mb-1.5">
+            Subject or discipline <span className="text-edit-del" aria-hidden="true">*</span>
           </label>
           <input
             id="quote-subject"
@@ -248,12 +248,10 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
             onChange={(e) => updateField('subject', e.target.value)}
             aria-invalid={Boolean(errors.subject)}
             aria-describedby={errors.subject ? 'quote-subject-error' : undefined}
-            className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white ${
-              errors.subject ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-            }`}
+            className={fieldClass(errors.subject)}
           />
           {errors.subject && (
-            <p id="quote-subject-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+            <p id="quote-subject-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
               {errors.subject}
             </p>
           )}
@@ -263,22 +261,23 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
           aria-invalid={Boolean(errors.services)}
           aria-describedby={errors.services ? 'quote-services-error' : undefined}
         >
-          <legend className="text-[15px] font-semibold text-[#14213D] mb-2">
-            Services needed (select one or more) <span className="text-[#C8243B]" aria-hidden="true">*</span>
+          <legend className="text-[15px] font-semibold text-ink mb-2">
+            Services needed (select one or more) <span className="text-edit-del" aria-hidden="true">*</span>
           </legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {SERVICES.map((service) => {
               const checked = values.services.includes(service.id);
+              const { icon: Icon } = SERVICE_VISUALS[service.id];
               return (
                 <label
                   key={service.id}
                   htmlFor={`quote-service-${service.id}`}
-                  className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
+                  className={`flex items-center gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${
                     checked
-                      ? 'border-[#14213D] bg-[#F3F6F9]'
+                      ? 'border-peacock bg-peacock-tint'
                       : errors.services
-                        ? 'border-[#C8243B] bg-white'
-                        : 'border-[#D6DFE8] bg-white hover:bg-[#F3F6F9]'
+                        ? 'border-edit-del bg-white'
+                        : 'border-rule bg-white hover:bg-peacock-tint'
                   }`}
                 >
                   <input
@@ -288,9 +287,12 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
                     value={service.id}
                     checked={checked}
                     onChange={() => toggleService(service.id)}
-                    className="mt-1 h-4 w-4 accent-[#14213D] shrink-0"
+                    className="h-4 w-4 shrink-0 accent-peacock"
                   />
-                  <span className="text-[15px] leading-snug text-[#14213D] font-medium">
+                  <span aria-hidden="true" className={`h-8 w-8 ${serviceTileClass(service.id)}`}>
+                    <Icon size={17} />
+                  </span>
+                  <span className="text-[15px] leading-snug text-ink font-medium">
                     {service.title}
                   </span>
                 </label>
@@ -298,7 +300,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
             })}
           </div>
           {errors.services && (
-            <p id="quote-services-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+            <p id="quote-services-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
               {errors.services}
             </p>
           )}
@@ -306,8 +308,8 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <div>
-            <label htmlFor="quote-wordCount" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-              Word count <span className="text-[#C8243B]" aria-hidden="true">*</span>
+            <label htmlFor="quote-wordCount" className="block text-[15px] font-semibold text-ink mb-1.5">
+              Word count <span className="text-edit-del" aria-hidden="true">*</span>
             </label>
             <input
               id="quote-wordCount"
@@ -320,20 +322,18 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               onChange={(e) => updateField('wordCount', e.target.value)}
               aria-invalid={Boolean(errors.wordCount)}
               aria-describedby={errors.wordCount ? 'quote-wordCount-error' : undefined}
-              className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white tabular-nums ${
-                errors.wordCount ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-              }`}
+              className={`${fieldClass(errors.wordCount)} tabular-nums`}
             />
             {errors.wordCount && (
-              <p id="quote-wordCount-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+              <p id="quote-wordCount-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
                 {errors.wordCount}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="quote-deadline" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-              Target deadline <span className="text-[#C8243B]" aria-hidden="true">*</span>
+            <label htmlFor="quote-deadline" className="block text-[15px] font-semibold text-ink mb-1.5">
+              Target deadline <span className="text-edit-del" aria-hidden="true">*</span>
             </label>
             <input
               id="quote-deadline"
@@ -345,20 +345,18 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               onChange={(e) => updateField('deadline', e.target.value)}
               aria-invalid={Boolean(errors.deadline)}
               aria-describedby={errors.deadline ? 'quote-deadline-error' : undefined}
-              className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white tabular-nums ${
-                errors.deadline ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-              }`}
+              className={`${fieldClass(errors.deadline)} tabular-nums`}
             />
             {errors.deadline && (
-              <p id="quote-deadline-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+              <p id="quote-deadline-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
                 {errors.deadline}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="quote-similarity" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-              Current similarity % <span className="font-normal text-[#3F4E69]">(optional)</span>
+            <label htmlFor="quote-similarity" className="block text-[15px] font-semibold text-ink mb-1.5">
+              Current similarity % <span className="font-normal text-ink-soft">(optional)</span>
             </label>
             <input
               id="quote-similarity"
@@ -370,12 +368,10 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               onChange={(e) => updateField('similarity', e.target.value)}
               aria-invalid={Boolean(errors.similarity)}
               aria-describedby={errors.similarity ? 'quote-similarity-error' : undefined}
-              className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white tabular-nums ${
-                errors.similarity ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-              }`}
+              className={`${fieldClass(errors.similarity)} tabular-nums`}
             />
             {errors.similarity && (
-              <p id="quote-similarity-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+              <p id="quote-similarity-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
                 {errors.similarity}
               </p>
             )}
@@ -383,8 +379,8 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
         </div>
 
         <div>
-          <label htmlFor="quote-message" className="block text-[15px] font-semibold text-[#14213D] mb-1.5">
-            Message <span className="text-[#C8243B]" aria-hidden="true">*</span>
+          <label htmlFor="quote-message" className="block text-[15px] font-semibold text-ink mb-1.5">
+            Message <span className="text-edit-del" aria-hidden="true">*</span>
           </label>
           <textarea
             id="quote-message"
@@ -396,12 +392,10 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
             onChange={(e) => updateField('message', e.target.value)}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'quote-message-error' : undefined}
-            className={`w-full border px-3.5 py-2.5 text-[16px] text-[#14213D] bg-white ${
-              errors.message ? 'border-[#C8243B]' : 'border-[#D6DFE8]'
-            }`}
+            className={fieldClass(errors.message)}
           />
           {errors.message && (
-            <p id="quote-message-error" role="alert" className="mt-1.5 text-[14px] text-[#C8243B]">
+            <p id="quote-message-error" role="alert" className="mt-1.5 text-[14px] text-edit-del">
               {errors.message}
             </p>
           )}
@@ -410,21 +404,22 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button
             type="submit"
-            className="px-6 py-3 bg-[#14213D] text-white text-[16px] font-semibold hover:bg-[#1E3158] transition-colors whitespace-nowrap"
+            className={BUTTON.primary}
           >
+            <WhatsAppIcon />
             Get a quote on WhatsApp
           </button>
 
           <button
             type="button"
             onClick={() => runSubmission('email')}
-            className="px-5 py-3 border border-[#14213D] bg-white text-[#14213D] text-[16px] font-semibold hover:bg-[#F3F6F9] transition-colors whitespace-nowrap"
+            className={BUTTON.outline}
           >
             Send by email instead
           </button>
         </div>
 
-        <p className="text-[15px] text-[#3F4E69] prose-measure pt-1">
+        <p className="text-[15px] text-ink-soft prose-measure pt-1">
           Please don&apos;t send your thesis yet. We will share a private way to send files after we agree the scope.
         </p>
       </form>
@@ -435,18 +430,18 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
           tabIndex={-1}
           role="region"
           aria-label="Prepared quote message"
-          className="mt-8 border border-[#14213D] bg-[#F3F6F9] p-5 sm:p-6"
+          className="mt-8 rounded-2xl border-2 border-peacock bg-peacock-tint p-5 sm:p-6"
         >
-          <h3 className="font-serif text-[22px] font-semibold text-[#14213D]">
+          <h3 className="font-serif text-[22px] font-semibold text-ink">
             Your quote message is ready
           </h3>
-          <p className="mt-2 text-[15px] text-[#3F4E69] prose-measure">
+          <p className="mt-2 text-[15px] text-ink-soft prose-measure">
             Nothing has been stored on this site. Open WhatsApp below with your details already filled in, or send the same message by email.
           </p>
 
           <pre
             data-testid="quote-message-preview"
-            className="mt-4 bg-white border border-[#D6DFE8] p-4 text-[14px] leading-[1.6] font-mono text-[#14213D] whitespace-pre-wrap break-words"
+            className="mt-4 rounded-lg bg-white border border-rule p-4 text-[14px] leading-[1.6] font-mono text-ink whitespace-pre-wrap break-words"
           >
             {submittedPayload.message}
           </pre>
@@ -456,22 +451,15 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               href={submittedPayload.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-5 py-2.5 text-[15px] font-semibold whitespace-nowrap transition-colors ${
-                submittedPayload.preferredChannel === 'whatsapp'
-                  ? 'bg-[#14213D] text-white hover:bg-[#1E3158]'
-                  : 'border border-[#14213D] bg-white text-[#14213D] hover:bg-[#E8EEF4]'
-              }`}
+              className={submittedPayload.preferredChannel === 'whatsapp' ? BUTTON.primary : BUTTON.outline}
             >
+              <WhatsAppIcon />
               Open WhatsApp
             </a>
 
             <a
               href={submittedPayload.mailtoUrl}
-              className={`px-5 py-2.5 text-[15px] font-semibold whitespace-nowrap transition-colors ${
-                submittedPayload.preferredChannel === 'email'
-                  ? 'bg-[#14213D] text-white hover:bg-[#1E3158]'
-                  : 'border border-[#14213D] bg-white text-[#14213D] hover:bg-[#E8EEF4]'
-              }`}
+              className={submittedPayload.preferredChannel === 'email' ? BUTTON.primary : BUTTON.outline}
             >
               Send by email instead
             </a>
@@ -479,7 +467,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
             <button
               type="button"
               onClick={handleCopyMessage}
-              className="px-4 py-2.5 border border-[#D6DFE8] bg-white text-[#14213D] text-[15px] font-medium hover:bg-[#E8EEF4] transition-colors whitespace-nowrap"
+              className={BUTTON.outline}
             >
               {copied ? 'Copied message' : 'Copy message'}
             </button>

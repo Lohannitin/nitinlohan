@@ -1,8 +1,36 @@
-import { siteConfig } from '../siteConfig';
-import { QuoteForm } from '../components/QuoteForm';
+import type { ReactNode } from 'react';
+import { Clock, Mail, MapPin } from 'lucide-react';
+import contactImage from '../assets/images/contact.svg';
 import { useNavigation } from '../components/NavigationContext';
+import { QuoteForm } from '../components/QuoteForm';
+import { PageHeader, WhatsAppIcon } from '../components/ui';
+import { siteConfig } from '../siteConfig';
 import { buildWhatsAppUrl, formatWhatsAppDisplay, isFilled } from '../utils/siteHelpers';
 import { parseServiceFromSearch } from '../utils/router';
+
+interface DetailProps {
+  label: string;
+  icon: ReactNode;
+  colour: string;
+  children: ReactNode;
+}
+
+function Detail({ label, icon, colour, children }: DetailProps) {
+  return (
+    <div className="relative min-h-11 pl-[58px] leading-snug">
+      <dt className="text-[14px] font-semibold text-ink">
+        <span
+          aria-hidden="true"
+          className={`absolute top-0 left-0 inline-flex h-11 w-11 items-center justify-center rounded-xl ${colour}`}
+        >
+          {icon}
+        </span>
+        {label}
+      </dt>
+      <dd className="mt-0.5">{children}</dd>
+    </div>
+  );
+}
 
 export function ContactPage() {
   const { search, selectedService } = useNavigation();
@@ -23,24 +51,19 @@ export function ContactPage() {
 
   return (
     <div>
-      <section className="bg-white border-b border-[#D6DFE8]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 sm:py-14">
-          <h1 className="font-serif text-[32px] sm:text-[40px] leading-[1.16] font-semibold text-[#14213D]">
-            Contact &amp; Get a Quote
-          </h1>
-          <p className="mt-4 text-[17px] sm:text-[18px] leading-[1.65] text-[#3F4E69] prose-measure">
-            Fill in the details below to prepare a structured quote request for WhatsApp or email.
-            We reply with a fixed written scope, fee and delivery date before any work begins.
-          </p>
-        </div>
-      </section>
+      <PageHeader title="Contact &amp; Get a Quote" image={contactImage}>
+        <p className="prose-measure">
+          Fill in the details below to prepare a structured quote request for WhatsApp or email. We
+          reply with a fixed written scope, fee and delivery date before any work begins.
+        </p>
+      </PageHeader>
 
-      <section className="bg-[#F3F6F9]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <section className="bg-peacock-tint">
+        <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 sm:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className={hasDirectContact ? 'lg:col-span-8' : 'lg:col-span-9'}>
-              <div className="border border-[#D6DFE8] bg-white p-5 sm:p-8">
-                <h2 className="font-serif text-[26px] font-semibold text-[#14213D] mb-6">
+              <div className="rounded-2xl bg-white p-5 shadow-card sm:p-8">
+                <h2 className="font-serif text-[26px] font-semibold text-ink mb-6">
                   Quote request
                 </h2>
                 <QuoteForm preselectedService={effectiveService} />
@@ -48,55 +71,47 @@ export function ContactPage() {
             </div>
 
             {hasDirectContact && (
-              <aside className="lg:col-span-4 border border-[#D6DFE8] bg-white p-6 space-y-4">
-                <h2 className="font-serif text-[22px] font-semibold text-[#14213D]">
+              <aside className="space-y-5 rounded-2xl bg-white p-6 shadow-card lg:sticky lg:top-24 lg:col-span-4">
+                <h2 className="font-serif text-[22px] font-semibold text-ink">
                   Direct details
                 </h2>
-                <dl className="space-y-3 text-[16px] text-[#3F4E69]">
+                <dl className="space-y-4 text-[16px] text-ink-soft">
                   {hasWhatsApp && (
-                    <div>
-                      <dt className="text-[13px] font-semibold text-[#14213D]">WhatsApp</dt>
-                      <dd className="mt-0.5">
-                        <a
-                          href={directWhatsAppUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline underline-offset-4 hover:text-[#14213D] tabular-nums"
-                        >
-                          {formatWhatsAppDisplay(siteConfig.whatsapp)}
-                        </a>
-                      </dd>
-                    </div>
+                    <Detail label="WhatsApp" icon={<WhatsAppIcon size={20} />} colour="bg-[#25D366] text-ink">
+                      <a
+                        href={directWhatsAppUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tabular-nums underline underline-offset-4 hover:text-ink"
+                      >
+                        {formatWhatsAppDisplay(siteConfig.whatsapp)}
+                      </a>
+                    </Detail>
                   )}
                   {hasEmail && (
-                    <div>
-                      <dt className="text-[13px] font-semibold text-[#14213D]">Email</dt>
-                      <dd className="mt-0.5 break-all">
-                        <a
-                          href={`mailto:${siteConfig.email.trim()}`}
-                          className="underline underline-offset-4 hover:text-[#14213D]"
-                        >
-                          {siteConfig.email.trim()}
-                        </a>
-                      </dd>
-                    </div>
+                    <Detail label="Email" icon={<Mail size={20} />} colour="bg-[#CF2F66] text-white">
+                      <a
+                        href={`mailto:${siteConfig.email.trim()}`}
+                        className="break-all underline underline-offset-4 hover:text-ink"
+                      >
+                        {siteConfig.email.trim()}
+                      </a>
+                    </Detail>
                   )}
                   {hasResponseTime && (
-                    <div>
-                      <dt className="text-[13px] font-semibold text-[#14213D]">Usual reply time</dt>
-                      <dd className="mt-0.5">{siteConfig.policies.responseTimeHours.trim()}</dd>
-                    </div>
+                    <Detail label="Usual reply time" icon={<Clock size={20} />} colour="bg-[#5A49D6] text-white">
+                      {siteConfig.policies.responseTimeHours.trim()}
+                    </Detail>
                   )}
                   {hasCity && (
-                    <div>
-                      <dt className="text-[13px] font-semibold text-[#14213D]">Location</dt>
-                      <dd className="mt-0.5">{siteConfig.city.trim()}, India</dd>
-                    </div>
+                    <Detail label="Location" icon={<MapPin size={20} />} colour="bg-[#0F7F66] text-white">
+                      {siteConfig.city.trim()}, India
+                    </Detail>
                   )}
                   {hasGstin && (
                     <div>
-                      <dt className="text-[13px] font-semibold text-[#14213D]">GSTIN</dt>
-                      <dd className="mt-0.5 tabular-nums">{siteConfig.gstin.trim()}</dd>
+                      <dt className="text-[14px] font-semibold text-ink">GSTIN</dt>
+                      <dd className="tabular-nums">{siteConfig.gstin.trim()}</dd>
                     </div>
                   )}
                 </dl>

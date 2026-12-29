@@ -5,12 +5,21 @@
   --font-sans: "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-navy: #14213D;
-  --color-navy-muted: #3F4E69;
-  --color-paper-alt: #F3F6F9;
-  --color-rule: #D6DFE8;
+  --color-ink: #0E2A3B;
+  --color-ink-soft: #43596A;
+  --color-rule: #D5E1E7;
+  --color-peacock: #0A4F6B;
+  --color-peacock-deep: #083A4F;
+  --color-peacock-bright: #167E9F;
+  --color-peacock-tint: #EAF6FA;
+  --color-marigold: #FFB524;
+  --color-marigold-deep: #F5A300;
+  --color-marigold-tint: #FFF2D1;
   --color-edit-del: #C8243B;
   --color-edit-ins: #0B7A5B;
+
+  --shadow-card: 0 1px 2px rgb(14 42 59 / 0.06), 0 8px 24px rgb(14 42 59 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(14 42 59 / 0.08), 0 16px 36px rgb(14 42 59 / 0.16);
 }
 
 @layer base {
@@ -18,7 +27,7 @@
     font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.65;
-    color: #14213D;
+    color: var(--color-ink);
     background-color: #ffffff;
     scroll-behavior: smooth;
   }
@@ -42,7 +51,7 @@
   h3,
   h4 {
     font-family: var(--font-serif);
-    color: #14213D;
+    color: var(--color-ink);
     text-wrap: balance;
   }
 
@@ -53,8 +62,13 @@
   textarea:focus-visible,
   summary:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid #14213D;
+    outline: 3px solid var(--color-peacock-bright);
     outline-offset: 2px;
+  }
+
+  /* The outline above is too dark to see on the peacock sections. */
+  .on-dark :is(a, button):focus-visible {
+    outline-color: var(--color-marigold);
   }
 }
 

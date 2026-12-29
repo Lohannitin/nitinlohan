@@ -30,6 +30,7 @@ export default defineConfig(() => {
       },
       // GitHub Pages only serves files that exist, so /pricing needs a pricing.html.
       // Each is a copy of index.html; 404.html covers every other address.
+      // Only Home shows the hero picture, so the copies drop its preload tag.
       {
         name: 'copy-index-for-each-route',
         apply: 'build',
@@ -39,9 +40,10 @@ export default defineConfig(() => {
           if (error || !fs.existsSync(indexHtml)) {
             return;
           }
+          const html = fs.readFileSync(indexHtml, 'utf8').replace(/\s*<link rel="preload" as="image"[^>]*>/, '');
           const routes = Object.keys(PAGE_META).filter((route) => route !== '/');
           for (const name of [...routes, '/404']) {
-            fs.copyFileSync(indexHtml, path.join(distDir, `${name}.html`));
+            fs.writeFileSync(path.join(distDir, `${name}.html`), html);
           }
         },
       },

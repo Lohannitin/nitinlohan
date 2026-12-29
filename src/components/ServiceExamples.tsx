@@ -8,9 +8,9 @@ function ExampleFrame({
   children: React.ReactNode;
 }) {
   return (
-    <figure className="border border-[#D6DFE8] bg-white">
-      <figcaption className="px-4 py-2.5 border-b border-[#D6DFE8] bg-[#F3F6F9] flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#3F4E69]">
-        <span className="font-semibold text-[#14213D]">{title}</span>
+    <figure className="overflow-hidden rounded-2xl border border-rule bg-white shadow-card">
+      <figcaption className="px-4 sm:px-5 py-3 border-b border-rule bg-marigold-tint flex flex-wrap items-center justify-between gap-2 text-[13px] text-ink-soft">
+        <span className="font-semibold text-ink">{title}</span>
         <span>Illustrative example</span>
       </figcaption>
       <div className="p-4 sm:p-5">{children}</div>
@@ -23,18 +23,18 @@ export function EditingExample() {
     <ExampleFrame title="Tracked sentence">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         <div className="md:col-span-8">
-          <p className="font-serif text-[17px] leading-[1.8] text-[#14213D]">
+          <p className="font-serif text-[17px] leading-[1.8] text-ink">
             <del className="manuscript-del">The experiment was conducted by us in order to check</del>{' '}
             <ins className="manuscript-ins">We tested</ins> whether{' '}
             <del className="manuscript-del">the</del> soil moisture{' '}
             <del className="manuscript-del">is having an effect on</del>{' '}
             <ins className="manuscript-ins">affects</ins> root length after{' '}
             <del className="manuscript-del">a period of</del> 14 days
-            <sup className="text-[#C8243B] font-sans font-semibold text-[12px] ml-0.5">[1]</sup>.
+            <sup className="text-edit-del font-sans font-semibold text-[12px] ml-0.5">[1]</sup>.
           </p>
         </div>
-        <div className="md:col-span-4 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[#D6DFE8] md:pl-4">
-          <p className="text-[14px] leading-[1.55] text-[#C8243B]">
+        <div className="md:col-span-4 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-rule md:pl-4">
+          <p className="text-[14px] leading-[1.55] text-edit-del">
             <span className="font-semibold">[1]</span> Active voice cuts 16 filler words while keeping your exact method and timing intact.
           </p>
         </div>
@@ -48,30 +48,30 @@ export function SimilarityExample() {
     <ExampleFrame title="Highlighted match to cited paraphrase">
       <div className="space-y-4">
         <div>
-          <p className="text-[13px] font-semibold text-[#3F4E69] mb-1">
+          <p className="text-[13px] font-semibold text-ink-soft mb-1">
             Flagged overlap in report (Match #4 — continuous text)
           </p>
-          <p className="font-serif text-[16px] leading-[1.7] text-[#14213D] bg-[#F3F6F9] px-3 py-2 border border-[#D6DFE8]">
+          <p className="font-serif text-[16px] leading-[1.7] text-ink rounded-lg bg-[#FFF0F2] px-3 py-2">
             <span className="manuscript-del">
               Linear regression assumes that residuals are independent, homoscedastic, and normally distributed around zero.
             </span>
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-3 border-t border-[#D6DFE8]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-3 border-t border-rule">
           <div className="md:col-span-8">
-            <p className="text-[13px] font-semibold text-[#3F4E69] mb-1">
+            <p className="text-[13px] font-semibold text-ink-soft mb-1">
               Revised with citation (for your approval)
             </p>
-            <p className="font-serif text-[16px] leading-[1.7] text-[#14213D]">
+            <p className="font-serif text-[16px] leading-[1.7] text-ink">
               <ins className="manuscript-ins">
                 Ordinary least-squares estimates rely on three residual conditions: independence, constant variance and a normal distribution with zero mean (Montgomery et al., 2021).
               </ins>
-              <sup className="text-[#C8243B] font-sans font-semibold text-[12px] ml-0.5">[1]</sup>
+              <sup className="text-edit-del font-sans font-semibold text-[12px] ml-0.5">[1]</sup>
             </p>
           </div>
-          <div className="md:col-span-4 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[#D6DFE8] md:pl-4">
-            <p className="text-[14px] leading-[1.55] text-[#C8243B]">
+          <div className="md:col-span-4 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-rule md:pl-4">
+            <p className="text-[14px] leading-[1.55] text-edit-del">
               <span className="font-semibold">[1]</span> Standard textbook wording rewritten in your voice and attributed to the primary source.
             </p>
           </div>
@@ -109,12 +109,12 @@ export function DataAnalysisExample() {
   return (
     <ExampleFrame title="Scatter plot with fitted line and Python script">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-7">
           <svg
             viewBox="0 0 310 212"
             role="img"
             aria-label="Illustrative scatter plot of extreme rainfall days against temperature anomaly with a linear fit showing slope 5.13 days per degree Celsius, R squared 0.98, and p less than 0.001"
-            className="w-full h-auto block border border-[#D6DFE8] bg-white"
+            className="block h-auto w-full rounded-lg border border-rule bg-white"
           >
             {/* Gridlines */}
             {[6, 8, 10, 12].map((val) => (
@@ -124,7 +124,7 @@ export function DataAnalysisExample() {
                   y1={mapY(val)}
                   x2="288"
                   y2={mapY(val)}
-                  stroke="#E8EEF4"
+                  stroke="#E1EAEF"
                   strokeWidth="1"
                 />
                 <text
@@ -132,7 +132,7 @@ export function DataAnalysisExample() {
                   y={mapY(val) + 3}
                   textAnchor="end"
                   fontSize="10"
-                  fill="#3F4E69"
+                  fill="#43596A"
                   fontFamily="IBM Plex Mono, monospace"
                 >
                   {val}
@@ -147,7 +147,7 @@ export function DataAnalysisExample() {
                   y1="168"
                   x2={mapX(val)}
                   y2="172"
-                  stroke="#14213D"
+                  stroke="#0E2A3B"
                   strokeWidth="1"
                 />
                 <text
@@ -155,7 +155,7 @@ export function DataAnalysisExample() {
                   y="184"
                   textAnchor="middle"
                   fontSize="10"
-                  fill="#3F4E69"
+                  fill="#43596A"
                   fontFamily="IBM Plex Mono, monospace"
                 >
                   {val.toFixed(1)}
@@ -164,8 +164,8 @@ export function DataAnalysisExample() {
             ))}
 
             {/* Axes */}
-            <line x1="48" y1="24" x2="48" y2="168" stroke="#14213D" strokeWidth="1.25" />
-            <line x1="48" y1="168" x2="288" y2="168" stroke="#14213D" strokeWidth="1.25" />
+            <line x1="48" y1="24" x2="48" y2="168" stroke="#0E2A3B" strokeWidth="1.25" />
+            <line x1="48" y1="168" x2="288" y2="168" stroke="#0E2A3B" strokeWidth="1.25" />
 
             {/* Fitted regression line */}
             <line
@@ -173,7 +173,7 @@ export function DataAnalysisExample() {
               y1={mapY(y1)}
               x2={mapX(x2)}
               y2={mapY(y2)}
-              stroke="#C8243B"
+              stroke="#CF2F66"
               strokeWidth="1.75"
               strokeDasharray="4 2"
             />
@@ -184,17 +184,18 @@ export function DataAnalysisExample() {
                 key={idx}
                 cx={mapX(px)}
                 cy={mapY(py)}
-                r="3.2"
-                fill="#14213D"
+                r="3.4"
+                fill="#167E9F"
               />
             ))}
 
             {/* Annotation */}
             <text
-              x="58"
-              y="40"
+              x="284"
+              y="161"
+              textAnchor="end"
               fontSize="10"
-              fill="#14213D"
+              fill="#0E2A3B"
               fontFamily="IBM Plex Mono, monospace"
             >
               slope = 5.13, R² = 0.98, p &lt; 0.001
@@ -206,7 +207,7 @@ export function DataAnalysisExample() {
               y="202"
               textAnchor="middle"
               fontSize="10.5"
-              fill="#14213D"
+              fill="#0E2A3B"
               fontFamily="Source Sans 3, sans-serif"
             >
               Temperature anomaly (°C)
@@ -216,7 +217,7 @@ export function DataAnalysisExample() {
               y="98"
               textAnchor="middle"
               fontSize="10.5"
-              fill="#14213D"
+              fill="#0E2A3B"
               fontFamily="Source Sans 3, sans-serif"
               transform="rotate(-90 14 98)"
             >
@@ -225,20 +226,24 @@ export function DataAnalysisExample() {
           </svg>
         </div>
 
-        <div className="lg:col-span-6 min-w-0">
-          <pre className="bg-[#F3F6F9] border border-[#D6DFE8] p-3.5 text-[13px] leading-[1.6] font-mono text-[#14213D] overflow-x-auto">
-            <code>{`from scipy.stats import linregress
+        <p className="text-[15px] leading-[1.6] text-ink-soft lg:col-span-5 lg:self-center">
+          Delivered as reproducible Python code with a line-by-line walkthrough of model assumptions and residual checks.
+        </p>
+
+        <pre
+          tabIndex={0}
+          role="region"
+          aria-label="Python script"
+          className="min-w-0 rounded-lg bg-ink p-4 text-[13px] leading-[1.6] font-mono text-[#E4F2F7] overflow-x-auto lg:col-span-12"
+        >
+          <code>{`from scipy.stats import linregress
 import matplotlib.pyplot as plt
 
 res = linregress(df["temp_anom"], df["extreme_days"])
 plt.scatter(df["temp_anom"], df["extreme_days"])
 plt.plot(x_grid, res.intercept + res.slope * x_grid)
 print(f"slope={res.slope:.2f}, p={res.pvalue:.4f}")`}</code>
-          </pre>
-          <p className="mt-2.5 text-[14px] text-[#3F4E69]">
-            Delivered as reproducible Python code with a line-by-line walkthrough of model assumptions and residual checks.
-          </p>
-        </div>
+        </pre>
       </div>
     </ExampleFrame>
   );
@@ -273,16 +278,16 @@ export function JournalChecklistExample() {
       <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
         <table className="w-full text-left border-collapse text-[14px]">
           <thead>
-            <tr className="border-b border-[#D6DFE8] text-[#14213D]">
+            <tr className="border-b border-rule text-ink">
               <th scope="col" className="py-2 pr-3 font-semibold">Check</th>
               <th scope="col" className="py-2 px-3 font-semibold">Candidate A</th>
               <th scope="col" className="py-2 pl-3 font-semibold">Candidate B</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#D6DFE8] text-[#3F4E69]">
+          <tbody className="divide-y divide-rule text-ink-soft">
             {rows.map((row) => (
               <tr key={row.criterion}>
-                <th scope="row" className="py-2.5 pr-3 font-medium text-[#14213D] align-top whitespace-nowrap">
+                <th scope="row" className="py-2.5 pr-3 font-medium text-ink align-top whitespace-nowrap">
                   {row.criterion}
                 </th>
                 <td className="py-2.5 px-3 align-top">{row.journalA}</td>
@@ -300,33 +305,33 @@ export function FormattingExample() {
   return (
     <ExampleFrame title="Thesis page before and after">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="border border-[#D6DFE8] bg-[#F3F6F9] p-4">
-          <p className="text-[13px] font-semibold text-[#C8243B] mb-2">Before</p>
-          <div className="bg-white border border-[#D6DFE8] p-3 text-[13px] leading-[1.45] text-[#3F4E69] space-y-2">
+        <div className="rounded-xl bg-[#FFF0F2] p-4">
+          <p className="text-[13px] font-semibold text-edit-del mb-2">Before</p>
+          <div className="rounded-lg bg-white p-3 text-[13px] leading-[1.45] text-ink-soft space-y-2">
             <p className="font-sans font-bold uppercase tracking-wide text-[12px]">
               3.2 Model Formulation
             </p>
             <p>
               As shown in kumar 2019, the loss is written as L = 1/N sum(y_i - y_hat_i)^2 where N is sample size.
             </p>
-            <p className="text-[11px] text-[#C8243B]">
+            <p className="text-[11px] text-edit-del">
               Irregular margins, inline raw equation, inconsistent citation style and unnumbered table caption.
             </p>
           </div>
         </div>
 
-        <div className="border border-[#D6DFE8] bg-white p-4">
-          <p className="text-[13px] font-semibold text-[#14213D] mb-2">After</p>
-          <div className="border border-[#D6DFE8] p-4 font-serif text-[13.5px] leading-[1.6] text-[#14213D] space-y-2.5">
+        <div className="rounded-xl bg-[#DDF5EC] p-4">
+          <p className="text-[13px] font-semibold text-edit-ins mb-2">After</p>
+          <div className="rounded-lg bg-white p-4 font-serif text-[13.5px] leading-[1.6] text-ink space-y-2.5">
             <p className="font-semibold text-[14px]">3.2 Model formulation</p>
             <p>
               Following Kumar (2019), the mean squared error across <span className="italic">N</span> observations is defined as
             </p>
-            <div className="flex items-center justify-between py-1 px-2 bg-[#F3F6F9] font-serif text-[13px]">
-              <span className="italic">L = (1 / N) &Sigma; (y&#x1D62; &minus; &ycirc;&#x1D62;)&sup2;</span>
-              <span className="tabular-nums not-italic text-[12px] text-[#3F4E69]">(3.4)</span>
+            <div className="flex items-center justify-between rounded py-1 px-2 bg-peacock-tint font-serif text-[13px]">
+              <span className="italic">L = (1 / N) &Sigma; (y&#x1D62; &minus; ŷ&#x1D62;)&sup2;</span>
+              <span className="tabular-nums not-italic text-[12px] text-ink-soft">(3.4)</span>
             </div>
-            <p className="font-sans text-[12px] text-[#3F4E69]">
+            <p className="font-sans text-[12px] text-ink-soft">
               Matches university margins, numbered equations and BibTeX/APA citations.
             </p>
           </div>
@@ -354,16 +359,16 @@ export function VivaQuestionsExample() {
 
   return (
     <ExampleFrame title="Mock viva examiner questions">
-      <ol className="divide-y divide-[#D6DFE8]">
+      <ol className="divide-y divide-rule">
         {questions.map((item, idx) => (
           <li key={idx} className="py-3 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-3">
             <div className="md:col-span-7 flex items-start gap-2.5">
-              <span className="font-serif font-semibold tabular-nums text-[#14213D] shrink-0">
+              <span className="font-serif font-semibold tabular-nums text-ink shrink-0">
                 Q{idx + 1}.
               </span>
-              <p className="font-serif text-[16px] leading-[1.6] text-[#14213D]">{item.q}</p>
+              <p className="font-serif text-[16px] leading-[1.6] text-ink">{item.q}</p>
             </div>
-            <p className="md:col-span-5 text-[14px] leading-[1.55] text-[#C8243B] md:border-l md:border-[#D6DFE8] md:pl-4">
+            <p className="md:col-span-5 text-[14px] leading-[1.55] text-edit-del md:border-l md:border-rule md:pl-4">
               {item.note}
             </p>
           </li>

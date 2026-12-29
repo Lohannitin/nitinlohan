@@ -1,13 +1,32 @@
 import { useState } from 'react';
 import {
-  FAQ_ITEMS,
-  HOW_IT_WORKS_STEPS,
-  SERVICES,
-  WHAT_WE_DONT_DO_TEXT,
-  WHAT_WE_DO_TEXT,
-} from '../data/content';
+  ArrowRight,
+  Check,
+  FilePenLine,
+  ListChecks,
+  MessageCircleMore,
+  Minus,
+  Plus,
+  ReceiptIndianRupee,
+} from 'lucide-react';
+import faqImage from '../assets/images/faq.svg';
+import heroImage from '../assets/images/hero.svg';
+import quoteImage from '../assets/images/quote.svg';
+import { DoDontPanels } from '../components/DoDontPanels';
 import { HeroManuscript, type ManuscriptMode } from '../components/HeroManuscript';
 import { AppLink } from '../components/NavigationContext';
+import { BUTTON, WhatsAppIcon } from '../components/ui';
+import { FAQ_ITEMS, HOW_IT_WORKS_STEPS, SERVICES, TRUST_POINTS } from '../data/content';
+import { SERVICE_VISUALS } from '../data/serviceVisuals';
+
+const STEP_STYLES = [
+  { Icon: MessageCircleMore, colour: 'bg-[#CF2F66]' },
+  { Icon: ReceiptIndianRupee, colour: 'bg-[#B86E00]' },
+  { Icon: FilePenLine, colour: 'bg-[#5A49D6]' },
+  { Icon: ListChecks, colour: 'bg-[#0F7F66]' },
+];
+
+const H2 = 'font-serif text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-tight';
 
 export function HomePage() {
   const [manuscriptMode, setManuscriptMode] = useState<ManuscriptMode>('marked');
@@ -15,12 +34,8 @@ export function HomePage() {
 
   const handleSeeEdit = () => {
     setManuscriptMode('marked');
-    const el = document.getElementById('hero-manuscript');
-    if (el) {
-      el.scrollIntoView({ block: 'nearest' });
-    }
-    const markedTab = document.getElementById('manuscript-tab-marked');
-    markedTab?.focus();
+    document.getElementById('see-an-edit')?.scrollIntoView({ block: 'start' });
+    document.getElementById('manuscript-tab-marked')?.focus({ preventScroll: true });
   };
 
   const toggleFaq = (idx: number) => {
@@ -31,132 +46,156 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. Hero */}
-      <section className="bg-white border-b border-[#D6DFE8]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-10 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-5">
-              <h1 className="font-serif text-[32px] sm:text-[42px] leading-[1.16] font-semibold tracking-tight text-[#14213D]">
-                Expert help with your thesis and papers. The research stays yours.
-              </h1>
+      {/* 1. Hero: the illustration stands on the marigold strip as if it were the desk */}
+      <section className="on-dark overflow-hidden bg-peacock text-white">
+        <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-x-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-end">
+          <div className="pt-10 pb-8 sm:pt-14 lg:col-span-5 lg:self-center lg:py-16">
+            <h1 className="font-serif text-[36px] leading-[1.1] font-semibold tracking-tight text-white sm:text-[48px]">
+              Expert help with your thesis and papers. The research stays yours.
+            </h1>
 
-              <p className="mt-5 text-[17px] sm:text-[18px] leading-[1.65] text-[#3F4E69] prose-measure">
-                Editing, data analysis, similarity report correction, journal submission and viva
-                preparation, from a PhD researcher who explains every change.
-              </p>
-
-              <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
-                <AppLink
-                  href="/contact#quote"
-                  className="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 bg-[#14213D] text-white text-[16px] font-semibold hover:bg-[#1E3158] transition-colors whitespace-nowrap"
-                >
-                  Get a quote on WhatsApp
-                </AppLink>
-
-                <button
-                  type="button"
-                  onClick={handleSeeEdit}
-                  className="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 border border-[#14213D] bg-white text-[#14213D] text-[16px] font-semibold hover:bg-[#F3F6F9] transition-colors whitespace-nowrap"
-                >
-                  See an edit
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <HeroManuscript mode={manuscriptMode} onModeChange={setManuscriptMode} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Where are you stuck? */}
-      <section className="bg-[#F3F6F9] border-b border-[#D6DFE8]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-14 sm:py-16">
-          <div className="max-w-[65ch]">
-            <h2 className="font-serif text-[28px] sm:text-[32px] leading-[1.2] font-semibold text-[#14213D]">
-              Where are you stuck?
-            </h2>
-            <p className="mt-2.5 text-[17px] text-[#3F4E69]">
-              Choose the line that sounds closest to your situation. It opens the matching service
-              and pre-selects it in the quote form.
+            <p className="mt-5 max-w-[54ch] text-[17px] leading-[1.65] text-white/85 sm:text-[18px]">
+              Editing, data analysis, similarity report correction, journal submission and viva
+              preparation, from a PhD researcher who explains every change.
             </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <AppLink href="/contact#quote" className={BUTTON.primary}>
+                <WhatsAppIcon />
+                Get a quote on WhatsApp
+              </AppLink>
+
+              <button type="button" onClick={handleSeeEdit} className={BUTTON.outlineOnDark}>
+                See an edit
+              </button>
+            </div>
           </div>
 
-          <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-            {SERVICES.map((service) => (
-              <li key={service.id}>
-                <AppLink
-                  href={`/services?service=${service.id}#${service.id}`}
-                  selectService={service.id}
-                  className="group block h-full border border-[#D6DFE8] bg-white p-5 hover:border-[#14213D] transition-colors"
-                >
-                  <span className="block font-serif text-[20px] leading-[1.35] font-medium text-[#14213D] group-hover:underline underline-offset-4">
-                    &ldquo;{service.stuckPrompt}&rdquo;
-                  </span>
-                  <span className="mt-3 flex items-center justify-between gap-2 text-[14px] text-[#3F4E69]">
-                    <span>{service.title}</span>
-                    <span aria-hidden="true" className="text-[#14213D] font-semibold">
-                      &rarr;
-                    </span>
-                  </span>
-                </AppLink>
+          <img
+            src={heroImage}
+            alt="Illustration of a scholar at her desk holding up a thesis page marked with red deletions and green insertions, with a laptop, a glass of chai and a stack of bound theses."
+            width={720}
+            height={600}
+            fetchPriority="high"
+            className="mx-auto w-full max-w-[620px] lg:col-span-7 lg:max-w-none"
+          />
+        </div>
+
+        <div className="border-t-[6px] border-[#FFD071] bg-marigold text-ink">
+          <ul className="mx-auto grid max-w-[1160px] grid-cols-1 gap-x-8 gap-y-2.5 px-4 py-5 text-[16px] font-semibold sm:px-6 md:grid-cols-3">
+            {TRUST_POINTS.map((point) => (
+              <li key={point} className="flex items-center gap-2.5 md:justify-center md:first:justify-start md:last:justify-end">
+                <Check size={20} strokeWidth={3} aria-hidden="true" className="shrink-0" />
+                {point}
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 3. How it works */}
-      <section className="bg-white border-b border-[#D6DFE8]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-14 sm:py-16">
-          <h2 className="font-serif text-[28px] sm:text-[32px] leading-[1.2] font-semibold text-[#14213D]">
-            How it works
-          </h2>
+      {/* 2. See an edit */}
+      <section id="see-an-edit" className="scroll-mt-16 bg-white">
+        <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-x-10 gap-y-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <h2 className={H2}>See what an edit looks like</h2>
+            <p className="mt-3 max-w-[54ch] text-[17px] text-ink-soft">
+              Switch between the draft, the marked-up copy and the final text. You see every change,
+              and the reason for it is in the margin.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <HeroManuscript mode={manuscriptMode} onModeChange={setManuscriptMode} />
+          </div>
+        </div>
+      </section>
 
-          <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {HOW_IT_WORKS_STEPS.map((step) => (
-              <li key={step.number} className="border-t border-[#14213D] pt-4">
-                <p className="font-mono text-[13px] font-medium text-[#3F4E69] tabular-nums">
-                  {step.number}
-                </p>
-                <h3 className="mt-2 font-serif text-[20px] leading-[1.3] font-semibold text-[#14213D]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[16px] leading-[1.6] text-[#3F4E69]">{step.detail}</p>
-              </li>
-            ))}
+      {/* 3. Where are you stuck? */}
+      <section className="bg-peacock-tint">
+        <div className="mx-auto max-w-[1160px] px-4 py-14 sm:px-6 sm:py-20">
+          <h2 className={H2}>Where are you stuck?</h2>
+          <p className="mt-3 max-w-[60ch] text-[17px] text-ink-soft">
+            Choose the line that sounds closest to your situation. It opens the matching service and
+            pre-selects it in the quote form.
+          </p>
+
+          <ul className="mt-9 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            {SERVICES.map((service) => {
+              const { image, tint } = SERVICE_VISUALS[service.id];
+              return (
+                <li key={service.id}>
+                  <AppLink
+                    href={`/services?service=${service.id}#${service.id}`}
+                    selectService={service.id}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-lift"
+                  >
+                    <span className={`block ${tint}`}>
+                      <img src={image} alt="" width={400} height={230} loading="lazy" className="w-full" />
+                    </span>
+                    <span className="flex flex-1 flex-col p-3.5 sm:p-5">
+                      <span className="font-serif text-[16px] leading-[1.35] font-semibold sm:text-[20px]">
+                        &ldquo;{service.stuckPrompt}&rdquo;
+                      </span>
+                      <span className="mt-auto flex items-end justify-between gap-2 pt-3 text-[14px] leading-[1.35] text-ink-soft sm:pt-4 sm:text-[15px]">
+                        <span>{service.title}</span>
+                        <ArrowRight
+                          size={20}
+                          aria-hidden="true"
+                          className="hidden shrink-0 text-peacock transition-transform group-hover:translate-x-1 sm:block"
+                        />
+                      </span>
+                    </span>
+                  </AppLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4. How it works */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1160px] px-4 py-14 sm:px-6 sm:py-20">
+          <h2 className={H2}>How it works</h2>
+
+          <ol className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-4">
+            {HOW_IT_WORKS_STEPS.map((step, index) => {
+              const { Icon, colour } = STEP_STYLES[index % STEP_STYLES.length];
+              const isLast = index === HOW_IT_WORKS_STEPS.length - 1;
+              return (
+                <li key={step.title} className="relative flex gap-5 lg:block">
+                  {!isLast && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-[76px] -bottom-6 left-8 border-l-2 border-dashed border-[#9DBCC9] lg:top-8 lg:-right-5 lg:bottom-auto lg:left-[78px] lg:border-t-2 lg:border-l-0"
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-white ${colour}`}
+                  >
+                    <Icon size={28} />
+                  </span>
+                  <div className="lg:mt-5">
+                    <h3 className="font-serif text-[20px] leading-[1.3] font-semibold">
+                      {index + 1}. {step.title}
+                    </h3>
+                    <p className="mt-2 text-[16px] leading-[1.6] text-ink-soft">{step.detail}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
 
-      {/* 4. What we do / What we don't do */}
-      <section className="bg-[#F3F6F9] border-b border-[#D6DFE8]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-14 sm:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="border border-[#D6DFE8] bg-white p-6 sm:p-7">
-              <h2 className="font-serif text-[26px] leading-[1.25] font-semibold text-[#14213D]">
-                What we do
-              </h2>
-              <p className="mt-4 text-[17px] leading-[1.7] text-[#14213D] prose-measure">
-                {WHAT_WE_DO_TEXT}
-              </p>
-            </div>
-
-            <div className="border border-[#D6DFE8] bg-white p-6 sm:p-7">
-              <h2 className="font-serif text-[26px] leading-[1.25] font-semibold text-[#14213D]">
-                What we don&apos;t do
-              </h2>
-              <p className="mt-4 text-[17px] leading-[1.7] text-[#14213D] prose-measure">
-                {WHAT_WE_DONT_DO_TEXT}
-              </p>
-            </div>
-          </div>
-
+      {/* 5. What we do / What we don't do */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1160px] px-4 pb-14 sm:px-6 sm:pb-20">
+          <DoDontPanels />
           <p className="mt-6 text-[16px]">
             <AppLink
               href="/academic-integrity"
-              className="font-semibold text-[#14213D] underline underline-offset-4 hover:text-[#3F4E69]"
+              className="font-semibold text-peacock underline underline-offset-4 hover:text-peacock-bright"
             >
               Read our Academic Integrity policy &rarr;
             </AppLink>
@@ -164,72 +203,78 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. FAQ */}
-      <section className="bg-white border-b border-[#D6DFE8]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-14 sm:py-16">
-          <h2 className="font-serif text-[28px] sm:text-[32px] leading-[1.2] font-semibold text-[#14213D]">
-            Frequently asked questions
-          </h2>
+      {/* 6. FAQ: on wide screens he sits behind the marigold section below */}
+      <section className="overflow-hidden bg-marigold-tint">
+        <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-x-12 px-4 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+          <h2 className={`${H2} lg:col-span-5`}>Frequently asked questions</h2>
 
-          <div className="mt-8 max-w-[72ch] divide-y divide-[#D6DFE8] border-t border-b border-[#D6DFE8]">
+          <div className="mt-8 space-y-3 pb-10 sm:pb-20 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:mt-0">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaqIndices.includes(idx);
               const panelId = `faq-panel-${idx}`;
+              const ToggleIcon = isOpen ? Minus : Plus;
               return (
-                <div key={item.question}>
-                  <h3 className="font-serif text-[19px] font-semibold text-[#14213D]">
+                <div key={item.question} className="rounded-2xl bg-white shadow-card">
+                  <h3 className="font-serif text-[19px] font-semibold">
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggleFaq(idx)}
-                      className="w-full py-4 text-left flex items-center justify-between gap-4 hover:text-[#3F4E69]"
+                      className="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left hover:text-peacock-bright"
                     >
                       <span>{item.question}</span>
                       <span
                         aria-hidden="true"
-                        className="font-mono text-[20px] leading-none text-[#14213D] shrink-0"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-marigold text-ink"
                       >
-                        {isOpen ? '−' : '+'}
+                        <ToggleIcon size={18} strokeWidth={2.5} />
                       </span>
                     </button>
                   </h3>
                   {isOpen && (
-                    <div id={panelId} className="pb-5 pr-6">
-                      <p className="text-[17px] leading-[1.65] text-[#3F4E69] prose-measure">
-                        {item.answer}
-                      </p>
+                    <div id={panelId} className="px-5 pb-5">
+                      <p className="prose-measure text-[17px] leading-[1.65] text-ink-soft">{item.answer}</p>
                     </div>
                   )}
                 </div>
               );
             })}
           </div>
+
+          <img
+            src={faqImage}
+            alt=""
+            width={440}
+            height={420}
+            loading="lazy"
+            className="mx-auto w-full max-w-[290px] sm:max-w-[360px] lg:col-span-5 lg:row-start-2 lg:mx-0 lg:mt-8 lg:max-w-[440px] lg:self-end"
+          />
         </div>
       </section>
 
-      {/* 6. Short closing section */}
-      <section className="bg-[#F3F6F9]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-14 sm:py-16">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div className="prose-measure">
-              <h2 className="font-serif text-[26px] sm:text-[30px] leading-[1.2] font-semibold text-[#14213D]">
-                Need a fixed written quote?
-              </h2>
-              <p className="mt-2.5 text-[17px] text-[#3F4E69]">
-                Share your word count, service needed and target date. We reply with the exact scope
-                and fee before any work starts.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <AppLink
-                href="/contact#quote"
-                className="inline-flex items-center justify-center px-6 py-3 bg-[#14213D] text-white text-[16px] font-semibold hover:bg-[#1E3158] transition-colors whitespace-nowrap"
-              >
-                Get a quote on WhatsApp
-              </AppLink>
-            </div>
+      {/* 7. Closing call to action */}
+      <section className="overflow-hidden bg-marigold">
+        <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-x-10 px-4 sm:px-6 md:grid-cols-12 md:items-end">
+          <div className="pt-12 pb-8 md:col-span-7 md:self-center md:pb-12">
+            <h2 className={H2}>Need a fixed written quote?</h2>
+            <p className="mt-3 max-w-[54ch] text-[17px] text-ink">
+              Share your word count, service needed and target date. We reply with the exact scope and
+              fee before any work starts.
+            </p>
+            <AppLink href="/contact#quote" className={`mt-6 ${BUTTON.dark}`}>
+              <WhatsAppIcon />
+              Get a quote on WhatsApp
+            </AppLink>
           </div>
+          <img
+            src={quoteImage}
+            alt=""
+            width={440}
+            height={260}
+            loading="lazy"
+            className="mx-auto w-full max-w-[320px] md:col-span-5 md:max-w-[440px]"
+          />
         </div>
       </section>
     </div>

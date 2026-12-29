@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Mail, MapPin, Menu, X } from 'lucide-react';
 import { siteConfig } from '../siteConfig';
-import { FOOTER_AFFILIATION_LINE } from '../data/content';
+import { FOOTER_AFFILIATION_LINE, SERVICES } from '../data/content';
 import { buildWhatsAppUrl, formatWhatsAppDisplay, isFilled } from '../utils/siteHelpers';
 import { AppLink, useNavigation } from './NavigationContext';
+import { WhatsAppIcon } from './ui';
 
 const PRIMARY_NAV = [
   { label: 'Services', href: '/services' },
@@ -18,6 +19,21 @@ const POLICY_NAV = [
   { label: 'Terms', href: '/terms' },
   { label: 'Refunds', href: '/refunds' },
 ];
+
+const footerLinkClass = 'underline-offset-4 hover:text-white hover:underline';
+
+function Brand({ onClick, className }: { onClick?: () => void; className: string }) {
+  return (
+    <AppLink
+      href="/"
+      onClick={onClick}
+      className={`inline-flex shrink-0 items-center gap-2.5 font-serif text-[21px] font-semibold tracking-tight whitespace-nowrap ${className}`}
+    >
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={36} height={36} />
+      {siteConfig.brand}
+    </AppLink>
+  );
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname, selectedService } = useNavigation();
@@ -36,27 +52,51 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#14213D] pb-[56px] md:pb-0">
+    <div className="flex min-h-screen flex-col bg-white pb-[58px] text-ink md:pb-0">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[#14213D] focus:text-white focus:px-4 focus:py-2 focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-peacock focus:px-4 focus:py-2 focus:text-sm focus:text-white"
       >
         Skip to main content
       </a>
 
-      <header className="static md:sticky md:top-0 z-30 bg-white border-b border-[#D6DFE8]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-          <AppLink
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="font-serif text-xl font-semibold tracking-tight text-[#14213D] whitespace-nowrap shrink-0"
-          >
-            {siteConfig.brand}
-          </AppLink>
+      {(hasWhatsApp || hasEmail) && (
+        <aside aria-label="Contact details" className="on-dark hidden bg-peacock-deep text-[14px] text-white md:block">
+          <div className="mx-auto flex h-9 max-w-[1160px] items-center justify-between gap-6 px-6">
+            <div className="flex items-center gap-6">
+              {hasWhatsApp && (
+                <a
+                  href={directWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                >
+                  <WhatsAppIcon size={15} />
+                  {formatWhatsAppDisplay(siteConfig.whatsapp)}
+                </a>
+              )}
+              {hasEmail && (
+                <a
+                  href={`mailto:${siteConfig.email.trim()}`}
+                  className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                >
+                  <Mail size={15} aria-hidden="true" />
+                  {siteConfig.email.trim()}
+                </a>
+              )}
+            </div>
+            <p className="hidden text-white/85 lg:block">For PhD scholars and master&apos;s students across India</p>
+          </div>
+        </aside>
+      )}
+
+      <header className="static z-30 border-b border-rule bg-white md:sticky md:top-0">
+        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-6">
+          <Brand onClick={() => setMobileMenuOpen(false)} className="text-ink" />
 
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-6 text-[15px] font-medium text-[#3F4E69]"
+            className="hidden items-center gap-4 text-[15px] font-medium text-ink-soft md:flex lg:gap-7"
           >
             {PRIMARY_NAV.map((item) => {
               const isActive = pathname === item.href;
@@ -65,10 +105,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`py-1 whitespace-nowrap shrink-0 border-b-2 transition-colors ${
+                  className={`shrink-0 border-b-[3px] pt-[7px] pb-1 whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-[#14213D] border-[#14213D]'
-                      : 'border-transparent hover:text-[#14213D] hover:border-[#D6DFE8]'
+                      ? 'border-marigold text-ink'
+                      : 'border-transparent hover:border-marigold/50 hover:text-ink'
                   }`}
                 >
                   {item.label}
@@ -77,10 +117,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex shrink-0 items-center gap-3">
             <AppLink
               href={quoteHref}
-              className="hidden md:inline-flex items-center justify-center px-4 py-2 text-[15px] font-semibold bg-[#14213D] text-white hover:bg-[#1E3158] transition-colors whitespace-nowrap shrink-0"
+              className="hidden shrink-0 items-center justify-center rounded-xl bg-marigold px-4 py-2 text-[15px] font-semibold whitespace-nowrap text-ink transition-colors hover:bg-marigold-deep md:inline-flex lg:px-5"
             >
               Get a quote
             </AppLink>
@@ -91,9 +131,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[#14213D] border border-[#D6DFE8] px-2.5"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-peacock-tint px-2.5 text-peacock md:hidden"
             >
-              {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+              {mobileMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -102,22 +142,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-[#D6DFE8] bg-white px-4 py-3"
+            className="border-t border-rule bg-white px-4 py-3 md:hidden"
           >
             <ul className="space-y-1">
-              <li>
-                <AppLink
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={pathname === '/' ? 'page' : undefined}
-                  className={`block py-2.5 px-2 text-base font-medium ${
-                    pathname === '/' ? 'bg-[#F3F6F9] text-[#14213D]' : 'text-[#14213D]'
-                  }`}
-                >
-                  Home
-                </AppLink>
-              </li>
-              {PRIMARY_NAV.map((item) => {
+              {[{ label: 'Home', href: '/' }, ...PRIMARY_NAV].map((item) => {
                 const isActive = pathname === item.href;
                 return (
                   <li key={item.href}>
@@ -125,8 +153,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`block py-2.5 px-2 text-base font-medium ${
-                        isActive ? 'bg-[#F3F6F9] text-[#14213D]' : 'text-[#14213D]'
+                      className={`block rounded-lg px-3 py-2.5 text-base font-medium text-ink ${
+                        isActive ? 'bg-marigold-tint' : ''
                       }`}
                     >
                       {item.label}
@@ -139,35 +167,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex flex-1 flex-col">
         {children}
       </main>
 
-      <footer className="border-t border-[#D6DFE8] bg-white">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#D6DFE8]">
-            <div className="md:col-span-5">
-              <AppLink
-                href="/"
-                className="font-serif text-xl font-semibold text-[#14213D] inline-block"
-              >
-                {siteConfig.brand}
-              </AppLink>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#3F4E69] max-w-[44ch]">
+      <footer className="on-dark bg-peacock-deep text-white/80">
+        <div className="mx-auto max-w-[1160px] px-4 py-12 sm:px-6 sm:py-14">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 md:grid-cols-12">
+            <div className="col-span-2 md:col-span-5">
+              <Brand className="text-white" />
+              <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed">
                 Research support for PhD scholars, master&apos;s students and early-career
                 researchers in India. Every change tracked and explained.
               </p>
               {hasAnyContactDetail && (
-                <dl className="mt-4 space-y-1 text-[15px] text-[#3F4E69]">
+                <dl className="mt-5 space-y-2.5 text-[15px]">
                   {hasWhatsApp && (
-                    <div className="flex gap-2">
-                      <dt className="font-semibold text-[#14213D]">WhatsApp:</dt>
+                    <div className="flex items-center gap-3">
+                      <dt>
+                        <WhatsAppIcon size={18} />
+                        <span className="sr-only">WhatsApp</span>
+                      </dt>
                       <dd>
                         <a
                           href={directWhatsAppHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="underline underline-offset-4 hover:text-[#14213D]"
+                          className="text-white underline-offset-4 hover:underline"
                         >
                           {formatWhatsAppDisplay(siteConfig.whatsapp)}
                         </a>
@@ -175,12 +201,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     </div>
                   )}
                   {hasEmail && (
-                    <div className="flex gap-2">
-                      <dt className="font-semibold text-[#14213D]">Email:</dt>
+                    <div className="flex items-center gap-3">
+                      <dt>
+                        <Mail size={18} aria-hidden="true" />
+                        <span className="sr-only">Email</span>
+                      </dt>
                       <dd>
                         <a
                           href={`mailto:${siteConfig.email.trim()}`}
-                          className="underline underline-offset-4 hover:text-[#14213D] break-all"
+                          className="break-all text-white underline-offset-4 hover:underline"
                         >
                           {siteConfig.email.trim()}
                         </a>
@@ -188,14 +217,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     </div>
                   )}
                   {hasCity && (
-                    <div className="flex gap-2">
-                      <dt className="font-semibold text-[#14213D]">City:</dt>
+                    <div className="flex items-center gap-3">
+                      <dt>
+                        <MapPin size={18} aria-hidden="true" />
+                        <span className="sr-only">City</span>
+                      </dt>
                       <dd>{siteConfig.city.trim()}</dd>
                     </div>
                   )}
                   {hasGstin && (
                     <div className="flex gap-2">
-                      <dt className="font-semibold text-[#14213D]">GSTIN:</dt>
+                      <dt className="font-semibold text-white">GSTIN:</dt>
                       <dd className="tabular-nums">{siteConfig.gstin.trim()}</dd>
                     </div>
                   )}
@@ -203,20 +235,29 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
-            <div className="md:col-span-4">
-              <h2 className="font-sans text-sm font-semibold text-[#14213D] mb-3">Pages</h2>
+            <div className="col-span-2 sm:col-span-1 md:col-span-3">
+              <h2 className="mb-3 font-sans text-[15px] font-semibold text-white">Services</h2>
               <ul className="space-y-2 text-[15px]">
-                <li>
-                  <AppLink href="/" className="text-[#3F4E69] hover:text-[#14213D] hover:underline underline-offset-4">
-                    Home
-                  </AppLink>
-                </li>
-                {PRIMARY_NAV.map((item) => (
-                  <li key={item.href}>
+                {SERVICES.map((service) => (
+                  <li key={service.id}>
                     <AppLink
-                      href={item.href}
-                      className="text-[#3F4E69] hover:text-[#14213D] hover:underline underline-offset-4"
+                      href={`/services?service=${service.id}#${service.id}`}
+                      selectService={service.id}
+                      className={footerLinkClass}
                     >
+                      {service.shortTitle}
+                    </AppLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="md:col-span-2">
+              <h2 className="mb-3 font-sans text-[15px] font-semibold text-white">Pages</h2>
+              <ul className="space-y-2 text-[15px]">
+                {[{ label: 'Home', href: '/' }, ...PRIMARY_NAV].map((item) => (
+                  <li key={item.href}>
+                    <AppLink href={item.href} className={footerLinkClass}>
                       {item.label}
                     </AppLink>
                   </li>
@@ -224,15 +265,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
 
-            <div className="md:col-span-3">
-              <h2 className="font-sans text-sm font-semibold text-[#14213D] mb-3">Policies</h2>
+            <div className="md:col-span-2">
+              <h2 className="mb-3 font-sans text-[15px] font-semibold text-white">Policies</h2>
               <ul className="space-y-2 text-[15px]">
                 {POLICY_NAV.map((item) => (
                   <li key={item.href}>
-                    <AppLink
-                      href={item.href}
-                      className="text-[#3F4E69] hover:text-[#14213D] hover:underline underline-offset-4"
-                    >
+                    <AppLink href={item.href} className={footerLinkClass}>
                       {item.label}
                     </AppLink>
                   </li>
@@ -241,37 +279,39 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[14px] text-[#3F4E69]">
+          <div className="flex flex-col gap-3 border-t border-white/20 pt-6 text-[14px] sm:flex-row sm:items-center sm:justify-between">
             <p>{FOOTER_AFFILIATION_LINE}</p>
-            <p className="whitespace-nowrap shrink-0">&copy; {new Date().getFullYear()} {siteConfig.brand}</p>
+            <p className="shrink-0 whitespace-nowrap">&copy; {new Date().getFullYear()} {siteConfig.brand}</p>
           </div>
         </div>
       </footer>
 
       <nav
         aria-label="Quick actions"
-        className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t border-[#D6DFE8] h-[54px] px-3 flex items-center gap-2"
+        className="fixed inset-x-0 bottom-0 z-40 flex h-[58px] items-center gap-2 border-t border-rule bg-white px-3 md:hidden"
       >
         {hasWhatsApp ? (
           <a
             href={directWhatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center h-[40px] border border-[#14213D] text-[#14213D] bg-white text-[15px] font-semibold whitespace-nowrap"
+            className="inline-flex h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-[15px] font-semibold whitespace-nowrap text-ink"
           >
+            <WhatsAppIcon size={19} />
             WhatsApp
           </a>
         ) : (
           <AppLink
             href={quoteHref}
-            className="flex-1 inline-flex items-center justify-center h-[40px] border border-[#14213D] text-[#14213D] bg-white text-[15px] font-semibold whitespace-nowrap"
+            className="inline-flex h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-[15px] font-semibold whitespace-nowrap text-ink"
           >
+            <WhatsAppIcon size={19} />
             WhatsApp
           </AppLink>
         )}
         <AppLink
           href={quoteHref}
-          className="flex-1 inline-flex items-center justify-center h-[40px] bg-[#14213D] text-white text-[15px] font-semibold whitespace-nowrap"
+          className="inline-flex h-[44px] flex-1 items-center justify-center rounded-xl bg-marigold text-[15px] font-semibold whitespace-nowrap text-ink"
         >
           Get a quote
         </AppLink>

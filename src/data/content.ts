@@ -2,7 +2,6 @@ import type { ServiceId } from '../siteConfig';
 
 export interface ServiceDefinition {
   id: ServiceId;
-  number: string;
   title: string;
   shortTitle: string;
   stuckPrompt: string;
@@ -13,7 +12,6 @@ export interface ServiceDefinition {
 export const SERVICES: ServiceDefinition[] = [
   {
     id: 'editing',
-    number: '01',
     title: 'Thesis and paper editing',
     shortTitle: 'Thesis & paper editing',
     stuckPrompt: 'My supervisor says the writing is not clear.',
@@ -23,7 +21,6 @@ export const SERVICES: ServiceDefinition[] = [
   },
   {
     id: 'similarity',
-    number: '02',
     title: 'Similarity report correction',
     shortTitle: 'Similarity report correction',
     stuckPrompt: 'My similarity report is too high.',
@@ -33,7 +30,6 @@ export const SERVICES: ServiceDefinition[] = [
   },
   {
     id: 'analysis',
-    number: '03',
     title: 'Data analysis and figures',
     shortTitle: 'Data analysis & figures',
     stuckPrompt: 'I have data but I am not sure which test to use.',
@@ -43,7 +39,6 @@ export const SERVICES: ServiceDefinition[] = [
   },
   {
     id: 'journal',
-    number: '04',
     title: 'Journal selection and submission',
     shortTitle: 'Journal selection & submission',
     stuckPrompt: 'I do not know which journal to choose.',
@@ -53,7 +48,6 @@ export const SERVICES: ServiceDefinition[] = [
   },
   {
     id: 'formatting',
-    number: '05',
     title: 'Formatting and LaTeX',
     shortTitle: 'Formatting & LaTeX',
     stuckPrompt: 'The university format is taking forever.',
@@ -63,7 +57,6 @@ export const SERVICES: ServiceDefinition[] = [
   },
   {
     id: 'guidance',
-    number: '06',
     title: 'Topic, synopsis and viva guidance',
     shortTitle: 'Topic, synopsis & viva guidance',
     stuckPrompt: 'My viva is coming up.',
@@ -83,32 +76,42 @@ export const SERVICE_BY_ID: Record<ServiceId, ServiceDefinition> = SERVICES.redu
 
 export const HOW_IT_WORKS_STEPS = [
   {
-    number: '01',
     title: 'Tell us what you need.',
     detail: 'Share your stage, subject, approximate word count, service needed and target date.',
   },
   {
-    number: '02',
     title: 'Get the scope and price in writing.',
     detail: 'We confirm exactly what is included, the fixed fee and the delivery date before any work begins.',
   },
   {
-    number: '03',
     title: 'Receive the work with every change tracked.',
     detail: 'Every edit, calculation and formatting decision is marked visibly with the reason noted in the margin.',
   },
   {
-    number: '04',
     title: 'Go through the changes and ask questions before you accept them.',
     detail: 'Nothing is silently overwritten. You review each change, ask why it was made and decide what stays.',
   },
 ];
 
-export const WHAT_WE_DO_TEXT =
-  'Edit, analyse, format, teach and explain. Track every change. Give you a written note of exactly what help was provided, so you can acknowledge it.';
+export const TRUST_POINTS = [
+  'Every change tracked and explained',
+  'Fixed price in writing before work starts',
+  'Your files never shared or resold',
+];
 
-export const WHAT_WE_DONT_DO_TEXT =
-  'Write a thesis, paper or assignment for someone to submit as their own. Invent or alter data, results or references. Sell authorship. Promise acceptance or a similarity score. Disguise copied or AI-written text so that checking tools miss it.';
+export const WHAT_WE_DO = [
+  'Edit, analyse, format, teach and explain.',
+  'Track every change.',
+  'Give you a written note of exactly what help was provided, so you can acknowledge it.',
+];
+
+export const WHAT_WE_DONT_DO = [
+  'Write a thesis, paper or assignment for someone to submit as their own.',
+  'Invent or alter data, results or references.',
+  'Sell authorship.',
+  'Promise acceptance or a similarity score.',
+  'Disguise copied or AI-written text so that checking tools miss it.',
+];
 
 export interface FaqItem {
   question: string;
