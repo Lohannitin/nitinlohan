@@ -77,7 +77,7 @@ export function HeroManuscript({ mode: controlledMode, onModeChange }: HeroManus
               {HERO_MANUSCRIPT.draft}
             </p>
             <p className="mt-5 pt-3 border-t border-[#D6DFE8] text-[14px] text-[#3F4E69]">
-              Original draft — one 36-word sentence combining scope, an untested statistical claim and an unsupported cause.
+              Original draft — one 38-word sentence combining scope, an untested statistical claim and an unsupported cause.
             </p>
           </div>
         )}

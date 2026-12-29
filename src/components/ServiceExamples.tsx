@@ -35,7 +35,7 @@ export function EditingExample() {
         </div>
         <div className="md:col-span-4 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[#D6DFE8] md:pl-4">
           <p className="text-[14px] leading-[1.55] text-[#C8243B]">
-            <span className="font-semibold">[1]</span> Active voice cuts 11 filler words while keeping your exact method and timing intact.
+            <span className="font-semibold">[1]</span> Active voice cuts 16 filler words while keeping your exact method and timing intact.
           </p>
         </div>
       </div>
@@ -100,11 +100,11 @@ export function DataAnalysisExample() {
   const mapX = (x: number) => 48 + (x / 1.3) * 236;
   const mapY = (y: number) => 168 - ((y - 5) / 7) * 136;
 
-  // Fitted line: y = 5.50 + 5.02 * x
+  // Least-squares fit of SCATTER_POINTS: y = 5.33 + 5.13 * x
   const x1 = 0.08;
   const x2 = 1.22;
-  const y1 = 5.5 + 5.02 * x1;
-  const y2 = 5.5 + 5.02 * x2;
+  const y1 = 5.33 + 5.13 * x1;
+  const y2 = 5.33 + 5.13 * x2;
 
   return (
     <ExampleFrame title="Scatter plot with fitted line and Python script">
@@ -113,7 +113,7 @@ export function DataAnalysisExample() {
           <svg
             viewBox="0 0 310 212"
             role="img"
-            aria-label="Illustrative scatter plot of extreme rainfall days against temperature anomaly with a linear fit showing slope 5.02 days per degree Celsius, R squared 0.96, and p less than 0.001"
+            aria-label="Illustrative scatter plot of extreme rainfall days against temperature anomaly with a linear fit showing slope 5.13 days per degree Celsius, R squared 0.98, and p less than 0.001"
             className="w-full h-auto block border border-[#D6DFE8] bg-white"
           >
             {/* Gridlines */}
@@ -197,7 +197,7 @@ export function DataAnalysisExample() {
               fill="#14213D"
               fontFamily="IBM Plex Mono, monospace"
             >
-              slope = 5.02, R² = 0.96, p &lt; 0.001
+              slope = 5.13, R² = 0.98, p &lt; 0.001
             </text>
 
             {/* Axis labels */}

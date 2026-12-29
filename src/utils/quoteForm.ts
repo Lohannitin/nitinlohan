@@ -40,7 +40,17 @@ export function createInitialQuoteValues(preselectedService?: ServiceId | null):
   };
 }
 
-export function validateQuoteForm(values: QuoteFormValues): QuoteFormErrors {
+/** Today in the visitor's own time zone, as YYYY-MM-DD like a date input gives. */
+export function todayIsoDate(now = new Date()): string {
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+export function validateQuoteForm(
+  values: QuoteFormValues,
+  today = todayIsoDate(),
+): QuoteFormErrors {
   const errors: QuoteFormErrors = {};
 
   if (!values.name.trim()) {
@@ -82,8 +92,11 @@ export function validateQuoteForm(values: QuoteFormValues): QuoteFormErrors {
     errors.wordCount = 'Enter a whole number greater than zero (e.g. 8500).';
   }
 
-  if (!values.deadline.trim()) {
+  const deadlineTrimmed = values.deadline.trim();
+  if (!deadlineTrimmed) {
     errors.deadline = 'Choose your target deadline.';
+  } else if (deadlineTrimmed < today) {
+    errors.deadline = 'This date has passed. Choose today or a later date.';
   }
 
   const similarityTrimmed = values.similarity.trim();

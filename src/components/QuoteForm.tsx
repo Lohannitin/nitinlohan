@@ -6,6 +6,7 @@ import {
   buildQuoteEmailSubject,
   buildQuoteMessage,
   createInitialQuoteValues,
+  todayIsoDate,
   validateQuoteForm,
   type QuoteFormErrors,
   type QuoteFormValues,
@@ -338,6 +339,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
               id="quote-deadline"
               name="deadline"
               type="date"
+              min={todayIsoDate()}
               required
               value={values.deadline}
               onChange={(e) => updateField('deadline', e.target.value)}

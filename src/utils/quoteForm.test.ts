@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createInitialQuoteValues,
+  todayIsoDate,
   validateQuoteForm,
   buildQuoteMessage,
   buildQuoteEmailSubject,
@@ -56,8 +57,11 @@ test('validateQuoteForm passes on valid form and buildQuoteMessage includes ever
     message: 'Need match-by-match Turnitin review and language edit.',
   };
 
-  const errors = validateQuoteForm(values);
+  const errors = validateQuoteForm(values, '2026-09-01');
   assert.deepEqual(errors, {});
+
+  assert.ok(validateQuoteForm(values, '2026-09-21').deadline, 'yesterday is rejected');
+  assert.equal(validateQuoteForm(values, '2026-09-20').deadline, undefined, 'today is allowed');
 
   const msg = buildQuoteMessage(values);
   assert.ok(msg.includes('Name: Asha Rao'));
@@ -74,6 +78,11 @@ test('validateQuoteForm passes on valid form and buildQuoteMessage includes ever
   const subject = buildQuoteEmailSubject(values);
   assert.ok(subject.includes('LemmaScholar'));
   assert.ok(subject.includes('Asha Rao'));
+});
+
+test('todayIsoDate uses the local calendar date with zero-padded month and day', () => {
+  assert.equal(todayIsoDate(new Date(2027, 0, 5, 0, 30)), '2027-01-05');
+  assert.equal(todayIsoDate(new Date(2027, 10, 23, 23, 59)), '2027-11-23');
 });
 
 test('buildQuoteMessage omits similarity line when left blank', () => {
